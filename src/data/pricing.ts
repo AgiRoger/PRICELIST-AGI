@@ -1,0 +1,253 @@
+export const CONTACT_INFO = {
+  whatsappNumber: "6283126043763",
+  whatsappDisplay: "+62 831-2604-3763",
+  whatsappDisplayFormatted: "+62 831 2604 3763",
+  email: "argr1821@gmail.com",
+  instagramUrl:
+    "https://www.instagram.com/argr_digital?stkn=MTFvbXZ2dG85NHJ2Yw==",
+};
+
+export type PricingCardData = {
+  title: string;
+  deployment: string;
+  description: string;
+  priceLabel?: string;
+  priceFormatted?: string;
+  subnote?: string;
+  setupFeeFormatted?: string;
+  subscriptionLabel?: string;
+  subscriptionRateFormatted?: string;
+  features: string[];
+  ctaText: string;
+  ctaHref: string;
+};
+
+export type ReadyPackageData = {
+  introLabel: string;
+  introText: string;
+  badge: string;
+  title: string;
+  description: string;
+  features: string[];
+  priceLabel: string;
+  priceFormatted: string;
+  ctaText: string;
+  ctaHref: string;
+};
+
+export const PRICING: Record<
+  "id" | "en",
+  {
+    tierSoftwareLabel: string;
+    offline: PricingCardData;
+    online: PricingCardData;
+    ready: ReadyPackageData;
+  }
+> = {
+  id: {
+    tierSoftwareLabel: "Paket Perangkat Lunak",
+    offline: {
+      title: "Offline",
+      deployment: "Deployment Lokal",
+      description:
+        "Sistem operasional berkinerja tinggi yang terpasang dan dikonfigurasi langsung di perangkat lokal Anda.",
+      priceLabel: "Sekali Implementasi",
+      priceFormatted: "2.000.000",
+      subnote: "Untuk bisnis dengan komputer/laptop sendiri.",
+      features: [
+        "Sistem ARGR Standar Enterprise (Lokal)",
+        "Instalasi On-Site / Remote Komplet",
+        "Setup Awal & Kalibrasi Basis Data",
+      ],
+      ctaText: "TANYA PAKET",
+      ctaHref:
+        "https://wa.me/6283126043763?text=Halo%20ARGR%2C%20saya%20tertarik%20dengan%20Paket%20Offline%20dan%20ingin%20mengetahui%20detailnya.",
+    },
+    online: {
+      title: "Online",
+      deployment: "CLOUD CONNECTED",
+      description:
+        "Kelengkapan fungsionalitas yang sama dengan sistem offline, berjalan sepenuhnya di jaringan cloud global.",
+      setupFeeFormatted: "3.000.000",
+      priceLabel: "Setup Awal",
+      subscriptionLabel: "Langganan Bulanan",
+      subscriptionRateFormatted: "Rp 500.000 / bln",
+      subnote: "*Bulan pertama gratis",
+      features: [
+        "Akses Multi-Device (PC, Tablet, Smartphone)",
+        "Hosting Premium & Domain Kustom",
+        "Sistem Online Backup & Enkripsi Data",
+      ],
+      ctaText: "TANYA PAKET",
+      ctaHref:
+        "https://wa.me/6283126043763?text=Halo%20ARGR%2C%20saya%20tertarik%20dengan%20Paket%20Online%20dan%20ingin%20mengetahui%20detailnya.",
+    },
+    ready: {
+      introLabel: "Setup Komplet",
+      introText:
+        "Butuh infrastruktur komplet siap jalan? Kami sediakan paket lengkap.",
+      badge: "CLOUD CONNECTED",
+      title: "Siap Pakai",
+      description:
+        "Mulai dari nol tanpa hambatan. Seluruh infrastruktur digital, data operasional, dan perangkat siap digunakan hari ini.",
+      features: [
+        "Lisensi Penuh Sistem Operasional ARGR",
+        "Bundling Perangkat Keras Standar Bisnis",
+        "Setup Fisik, Kalibrasi & Konfigurasi On-site",
+        "Migrasi Data Massal & Impor Dokumen Excel",
+      ],
+      priceLabel: "INFRASTRUKTUR KOMPLET",
+      priceFormatted: "15.000.000",
+      ctaText: "TANYA PAKET",
+      ctaHref:
+        "https://wa.me/6283126043763?text=Halo%20ARGR%2C%20saya%20tertarik%20dengan%20Paket%20Siap%20Pakai%20Rp15.000.000%20dan%20ingin%20mengetahui%20detailnya.",
+    },
+  },
+  en: {
+    tierSoftwareLabel: "Software Packages",
+    offline: {
+      title: "Offline",
+      deployment: "Local Deployment",
+      description:
+        "A high-performance operational system installed and configured directly on your local devices.",
+      priceLabel: "One-Time Implementation",
+      priceFormatted: "2.000.000",
+      subnote: "For businesses with their own computer/laptop.",
+      features: [
+        "ARGR Standard Enterprise System (Local)",
+        "Complete On-Site / Remote Installation",
+        "Initial Setup & Database Calibration",
+      ],
+      ctaText: "ASK PACKAGE",
+      ctaHref:
+        "https://wa.me/6283126043763?text=Hello%20ARGR%2C%20I%20am%20interested%20in%20the%20Offline%20Package%20and%20would%20like%20to%20know%20the%20details.",
+    },
+    online: {
+      title: "Online",
+      deployment: "CLOUD CONNECTED",
+      description:
+        "The same full functionality as the offline system, running entirely on the global cloud network.",
+      setupFeeFormatted: "3.000.000",
+      priceLabel: "Initial Setup",
+      subscriptionLabel: "Monthly Subscription",
+      subscriptionRateFormatted: "Rp 500.000 / mo",
+      subnote: "*First month free",
+      features: [
+        "Multi-Device Access (PC, Tablet, Smartphone)",
+        "Premium Hosting & Custom Domain",
+        "Online Backup & Data Encryption System",
+      ],
+      ctaText: "ASK PACKAGE",
+      ctaHref:
+        "https://wa.me/6283126043763?text=Hello%20ARGR%2C%20I%20am%20interested%20in%20the%20Online%20Package%20and%20would%20like%20to%20know%20the%20details.",
+    },
+    ready: {
+      introLabel: "Complete Setup",
+      introText:
+        "Need a complete infrastructure ready to run? We provide the full package.",
+      badge: "CLOUD CONNECTED",
+      title: "Ready to Use",
+      description:
+        "Start from zero without obstacles. Your entire digital infrastructure, operational data, and devices are ready to be used today.",
+      features: [
+        "Full License for the ARGR Operational System",
+        "Standard Business Hardware Bundling",
+        "On-site Physical Setup, Calibration & Configuration",
+        "Bulk Data Migration & Excel Document Import",
+      ],
+      priceLabel: "COMPLETE INFRASTRUCTURE",
+      priceFormatted: "15.000.000",
+      ctaText: "ASK PACKAGE",
+      ctaHref:
+        "https://wa.me/6283126043763?text=Hello%20ARGR%2C%20I%20am%20interested%20in%20the%20Ready-to-Use%20Package%20%28Rp15%2C000%2C000%29%20and%20would%20like%20to%20know%20the%20details.",
+    },
+  },
+};
+
+export const CALCULATOR_CONFIG = {
+  basePrice: 500000,
+  setupFee: 3000000,
+  minUsers: 1,
+  maxUsers: 100000,
+  getMultiplier: (users: number) => {
+    if (users <= 1) return 1.0;
+    if (users <= 5) return 0.85;
+    if (users <= 10) return 0.8;
+    return 0.75;
+  },
+};
+
+export const CALCULATOR_COPY: Record<
+  "id" | "en",
+  {
+    eyebrow: string;
+    titleBefore: string;
+    titleEmphasis: string;
+    titleAfter: string;
+    subhead: string;
+    usersLabel: string;
+    minusLabel: string;
+    plusLabel: string;
+    hint: string;
+    note: string;
+    resultLabel: string;
+    normalLabel: string;
+    yourLabel: string;
+    suffix: string;
+    saved: string;
+    setupNote: string;
+    ctaText: string;
+    waIntro: string;
+    waOutro: string;
+    waMonth: string;
+  }
+> = {
+  id: {
+    eyebrow: "PAKET ONLINE",
+    titleBefore: "Hitung Biaya Online",
+    titleEmphasis: "Sesuai",
+    titleAfter: "Jumlah User",
+    subhead:
+      "Mulai Rp500.000 per user per bulan. Untuk kebutuhan lebih besar, total langganan Anda menjadi lebih hemat.",
+    usersLabel: "Jumlah User",
+    minusLabel: "Kurangi user",
+    plusLabel: "Tambah user",
+    hint: "Masukkan jumlah user untuk melihat estimasi langganan Anda per bulan.",
+    note: "User adalah akun untuk pihak yang membutuhkan akses mengelola atau memantau bisnis, seperti Owner, Manager, Supervisor, atau pihak manajemen lainnya.",
+    resultLabel: "User",
+    normalLabel: "Harga normal",
+    yourLabel: "Harga Anda",
+    suffix: "/ bulan",
+    saved: "Lebih Hemat!",
+    setupNote:
+      "Paket Online: setup awal Rp3.000.000 (sekali bayar), lalu subscription bulanan di atas.",
+    ctaText: "Tanya Paket Online",
+    waIntro: "Halo ARGR, saya tertarik dengan paket Online untuk ",
+    waOutro: " user. Estimasi langganannya ",
+    waMonth: "/bulan.",
+  },
+  en: {
+    eyebrow: "ONLINE PACKAGE",
+    titleBefore: "Calculate Your Online Cost",
+    titleEmphasis: "With",
+    titleAfter: "Your Number of Users",
+    subhead:
+      "Starting at Rp500.000 per user per month. For larger needs, your total subscription becomes more affordable.",
+    usersLabel: "Number of Users",
+    minusLabel: "Decrease users",
+    plusLabel: "Add users",
+    hint: "Enter the number of users to see your estimated monthly subscription.",
+    note: "A user is an account for anyone who needs access to manage or monitor the business, such as Owner, Manager, Supervisor, or other management personnel.",
+    resultLabel: "Users",
+    normalLabel: "Normal Price",
+    yourLabel: "Your Price",
+    suffix: "/ month",
+    saved: "More Savings!",
+    setupNote:
+      "Online Package: initial setup Rp3.000.000 (one-time), then the monthly subscription above.",
+    ctaText: "Ask About Online Package",
+    waIntro: "Hello ARGR, I am interested in the Online Package for ",
+    waOutro: " user(s). Estimated subscription is ",
+    waMonth: "/month.",
+  },
+};

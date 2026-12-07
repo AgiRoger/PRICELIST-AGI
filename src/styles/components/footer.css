@@ -1,0 +1,79 @@
+/* ARGR - Brand Footer (modular component) */
+
+.brand-footer {
+    border-top: 1px solid var(--border-color);
+    padding: var(--space-3xl) var(--space-lg);
+    position: relative;
+    z-index: 10;
+    background: var(--bg-secondary);
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3xl);
+}
+
+.footer-brand-column {
+    max-width: 320px;
+}
+
+.footer-logo {
+    height: 28px;
+    margin-bottom: var(--space-md);
+}
+
+.footer-logo img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-brand-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.footer-links-column {
+    display: flex;
+    gap: var(--space-4xl);
+}
+
+.footer-group-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-lg);
+}
+
+.footer-list-item {
+    margin-bottom: var(--space-sm);
+}
+
+.footer-link {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+    color: var(--accent-gold);
+}
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: var(--space-2xl) auto 0 auto;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}

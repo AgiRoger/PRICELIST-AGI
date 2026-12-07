@@ -1,0 +1,9 @@
+/* CSS for this route, in the exact order the original HTML <head> loaded it. */
+@import "../pages/faq.css";
+@import "../components/footer.css";
+@import "../responsive/responsive.css";
+
+/* Tailwind utilities come last, like the <style> the Play CDN injected in the original head. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

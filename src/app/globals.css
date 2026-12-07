@@ -1,0 +1,9 @@
+/* Shared styles, in the same load order as the original HTML <head>.
+   Page-specific CSS (buttons, cards, pages, footer, responsive) is imported per
+   route because responsive.css overrides page classes. */
+@import "../styles/base/variables.css";
+@import "../styles/base/reset.css";
+@import "../styles/components/navbar.css";
+@import "../styles/components/canvas.css";
+@import "../styles/components/toggle.css";
+@import "../styles/components/lang-switch.css";

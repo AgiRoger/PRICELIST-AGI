@@ -1,0 +1,325 @@
+/* =========================================================
+   ARGR — Halaman FAQ (css/pages/faq.css)
+   Scoped ke namespace .argr-faq-* (mirror gaya contact.css)
+   ========================================================= */
+
+.argr-faq-page {
+    color-scheme: dark;
+}
+
+.argr-faq-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.argr-faq-wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-left: clamp(1.25rem, 4vw, 3rem);
+    padding-right: clamp(1.25rem, 4vw, 3rem);
+}
+
+.argr-faq-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent-bronze-light);
+}
+
+.argr-faq-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-bronze-light);
+    flex-shrink: 0;
+}
+
+.argr-faq-h2 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.6rem, 2.6vw + 0.8rem, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text-primary);
+    margin: var(--space-sm) 0 0 0;
+}
+
+.argr-faq-lead {
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 1.1vw + 0.4rem, 1.125rem);
+    line-height: 1.65;
+    max-width: 56ch;
+    margin: var(--space-sm) 0 0 0;
+}
+
+.serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-gold);
+}
+
+/* =================================================
+   01 — BANNER FAQ
+   ================================================= */
+.argr-faq-hero {
+    padding: calc(var(--space-section) + 1.5rem) 0 var(--space-2xl);
+}
+
+.argr-faq-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.argr-faq-hero .argr-faq-lead {
+    max-width: 60ch;
+}
+
+/* =================================================
+   02 — DAFTAR PERTANYAAN (ACCORDION)
+   ================================================= */
+.argr-faq-section {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.argr-faq-list {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.argr-faq-item {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.argr-faq-item:hover {
+    border-color: var(--border-color-hover);
+}
+
+.argr-faq-item.is-open {
+    border-color: rgba(var(--accent-gold-rgb), 0.35);
+}
+
+.argr-faq-item__q {
+    margin: 0;
+}
+
+.argr-faq-item__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.15rem 1.5rem;
+    background: transparent;
+    border: 0;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: clamp(0.9375rem, 0.8vw + 0.6rem, 1.0625rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.argr-faq-item__btn:hover {
+    color: var(--accent-bronze-light);
+}
+
+.argr-faq-item__icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: transform var(--transition-smooth), color var(--transition-smooth);
+}
+
+.argr-faq-item.is-open .argr-faq-item__icon {
+    transform: rotate(180deg);
+    color: var(--accent-bronze-light);
+}
+
+.argr-faq-item__a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--transition-smooth);
+}
+
+.argr-faq-item.is-open .argr-faq-item__a {
+    grid-template-rows: 1fr;
+}
+
+.argr-faq-item__text {
+    overflow: hidden;
+    padding: 0 1.5rem;
+    color: var(--text-secondary);
+    font-size: clamp(0.9375rem, 0.7vw + 0.6rem, 1rem);
+    line-height: 1.7;
+}
+
+.argr-faq-item.is-open .argr-faq-item__text {
+    padding-bottom: 1.25rem;
+}
+
+.argr-faq-item__text p {
+    margin: 0;
+}
+
+.argr-faq-link {
+    color: var(--accent-bronze-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(var(--accent-gold-rgb), 0.45);
+    transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.argr-faq-link:hover {
+    color: var(--accent-gold);
+    text-decoration-color: var(--accent-gold);
+}
+
+/* =================================================
+   03 — CTA SUPPORT
+   ================================================= */
+.argr-faq-support {
+    padding: 0 0 var(--space-4xl);
+}
+
+.argr-faq-support__card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--radius-lg) * 1.5);
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.argr-faq-support__card .argr-faq-lead {
+    max-width: 54ch;
+}
+
+.argr-faq-support__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: var(--space-2xl);
+}
+
+.argr-faq-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.argr-faq-cta svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 2px;
+    transition: transform var(--transition-fast);
+}
+
+.argr-faq-cta:hover svg {
+    transform: translateX(3px);
+}
+
+.argr-faq-cta--primary {
+    background: transparent;
+    border-color: rgba(var(--accent-gold-rgb), 0.5);
+    color: var(--accent-bronze-light);
+}
+
+.argr-faq-cta--primary:hover {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--bg-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.argr-faq-cta--ghost {
+    background: transparent;
+    border-color: var(--border-color-hover);
+    color: var(--text-primary);
+}
+
+.argr-faq-cta--ghost:hover {
+    border-color: var(--text-secondary);
+    color: var(--accent-bronze-light);
+    transform: translateY(-2px);
+}
+
+/* =================================================
+   RESPONSIVE
+   ================================================= */
+@media (max-width: 1024px) {
+    .argr-faq-hero {
+        padding: calc(var(--space-section) + 0.5rem) 0 var(--space-2xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .argr-faq-section {
+        padding: var(--space-2xl) 0;
+    }
+
+    .argr-faq-support__actions {
+        margin-top: var(--space-2xl);
+    }
+
+    .argr-faq-support__actions .argr-faq-cta {
+        width: 100%;
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 480px) {
+    .argr-faq-item__btn {
+        padding: 1rem 1.1rem;
+    }
+
+    .argr-faq-item__text {
+        padding: 0 1.1rem;
+    }
+
+    .argr-faq-item.is-open .argr-faq-item__text {
+        padding-bottom: 1rem;
+    }
+}

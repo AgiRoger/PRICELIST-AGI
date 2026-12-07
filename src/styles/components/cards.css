@@ -1,0 +1,405 @@
+/* ARGR - Premium Asymmetric Cards - Part 1 */
+
+/* Pricing Container Layout */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.05fr 1.15fr; /* Asymmetric grid widths */
+    gap: var(--space-xl);
+    align-items: stretch;
+    position: relative;
+    z-index: 5;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-lg);
+}
+
+/* Base Card Style */
+.pricing-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform var(--transition-luxury), border-color var(--transition-smooth), box-shadow var(--transition-luxury);
+    overflow: hidden;
+}
+
+/* Grid overlay effect inside card for architectural feel */
+.pricing-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, var(--grid-color) 1px, transparent 0);
+    background-size: 24px 24px;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.pricing-card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Spotlight glow following cursor on package cards (Tailwind pricing grid) */
+.card-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-glow, rgba(212, 175, 55, 0.07)), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+    pointer-events: none;
+}
+
+.card-spotlight:hover::after {
+    opacity: 1;
+}
+
+/* Hover effects for standard cards */
+.pricing-card:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* ------------------------------------------
+   1. OFFLINE CARD (Minimalist & Clean)
+   ------------------------------------------ */
+.card-offline {
+    transform: translateY(20px); /* Asymmetric offset */
+    opacity: 0.95;
+}
+
+.card-offline:hover {
+    transform: translateY(12px);
+    opacity: 1;
+}
+
+.card-offline .card-header-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+    display: inline-block;
+}
+
+
+/* ------------------------------------------
+   2. ONLINE CARD (Connected & Interactive)
+   ------------------------------------------ */
+.card-online {
+    transform: translateY(0); /* Standard level */
+    border-color: rgba(var(--brand-primary-rgb), 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-online:hover {
+    transform: translateY(-5px);
+    border-color: rgba(var(--brand-primary-rgb), 0.25);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--brand-primary-rgb), 0.02);
+}
+
+/* Tech pulse node on Online card */
+.connected-pulse-container {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    z-index: 5;
+}
+
+.pulse-node {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-gold);
+    border-radius: var(--radius-full);
+    position: relative;
+}
+
+.pulse-ring {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid var(--accent-gold);
+    border-radius: var(--radius-full);
+    opacity: 0;
+    animation: ringPulse 2.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.connected-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-gold);
+}
+
+
+/* ------------------------------------------
+   3. SIAP PAKAI CARD (Crown Jewel - Ultra Premium)
+   ------------------------------------------ */
+.card-supreme {
+    transform: translateY(-15px); /* Elevated offset */
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(var(--accent-gold-rgb), 0.02) 100%);
+    border: 1px solid var(--accent-gold);
+    box-shadow: var(--shadow-premium);
+    overflow: visible; /* Allows floating visual object to overflow slightly if needed */
+}
+
+/* Subtle glow effect for Siap Pakai Card */
+.card-supreme::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--accent-gold) 0%, transparent 60%, rgba(255, 255, 255, 0.1) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.card-supreme:hover {
+    transform: translateY(-22px);
+    box-shadow: var(--shadow-premium), 0 10px 40px rgba(var(--accent-gold-rgb), 0.08);
+}
+
+.supreme-badge {
+    position: absolute;
+    top: -12px;
+    left: 40px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-bronze-light));
+    color: #050505;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    box-shadow: 0 4px 15px rgba(var(--accent-gold-rgb), 0.3);
+    z-index: 10;
+}
+
+
+/* ------------------------------------------
+   SHARED CARD CONTENT TYPOGRAPHY & LAYOUT
+   ------------------------------------------ */
+.card-header {
+    margin-bottom: var(--space-xl);
+    position: relative;
+}
+
+.card-title {
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-xs);
+}
+
+.card-description {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    min-height: 48px; /* Alignment across cards */
+}
+
+/* Typography for Pricing */
+.card-price-section {
+    margin: var(--space-xl) 0;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.price-container {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+}
+
+
+.price-currency {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+}
+
+.price-amount {
+    font-size: 3.5rem; /* Large oversized pricing */
+    font-weight: 400;
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+    line-height: 0.95;
+}
+
+.price-period {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 2px;
+}
+
+.price-subtitle {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent-gold);
+    margin-top: var(--space-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.price-sub-row {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-top: var(--space-xs);
+}
+
+
+/* ------------------------------------------
+   INTERACTIVE USER SELECTOR (ONLINE CARD ONLY)
+   ------------------------------------------ */
+.user-calculator-container {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    margin: var(--space-md) 0 var(--space-lg) 0;
+    transition: border-color var(--transition-smooth);
+}
+
+.user-calc-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-calc-count {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Luxe Segment Selector */
+.user-selector-segments {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 3px;
+    border-radius: var(--radius-md);
+    position: relative;
+}
+
+.user-segment-btn {
+    padding: 6px 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: calc(var(--radius-md) - 2px);
+    transition: all var(--transition-fast);
+    position: relative;
+    z-index: 2;
+}
+
+.user-segment-btn.active {
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Explanatory notes below calculator */
+.user-info-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: var(--space-sm);
+}
+
+
+/* ------------------------------------------
+   CARD FEATURE LISTS
+   ------------------------------------------ */
+.card-features-list {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+    flex-grow: 1;
+}
+
+.card-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+    line-height: 1.4;
+}
+
+.card-feature-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Elegant minimalist visual marker instead of green ticks */
+.card-feature-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.card-feature-marker::before {
+    content: '+';
+    color: var(--accent-gold);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.card-offline .card-feature-marker::before {
+    content: '-';
+    color: var(--text-muted);
+}
+
+
+/* ------------------------------------------
+   ANIMATIONS
+   ------------------------------------------ */
+@keyframes ringPulse {
+    0% {
+        transform: scale(0.6);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+

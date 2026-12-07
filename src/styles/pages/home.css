@@ -1,0 +1,159 @@
+/* ARGR - Home Page Styles (Hero + Custom Business Solution) */
+
+/* ------------------------------------------
+   HERO SECTION
+   ------------------------------------------ */
+.pricing-hero {
+    padding: var(--space-section) var(--space-lg) var(--space-3xl) var(--space-lg);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent-gold);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-2xs) var(--space-md);
+    background: rgba(var(--accent-gold-rgb), 0.05);
+    border: 1px solid rgba(var(--accent-gold-rgb), 0.15);
+    border-radius: var(--radius-full);
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-lg);
+}
+
+/* Premium Editorial Italic Styling */
+.serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-gold);
+}
+
+.hero-description {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------
+   CUSTOM SOLUTION SECTION ("Bisnis Anda Membutuhkan Lebih...")
+   ------------------------------------------ */
+.custom-solution-section {
+    padding: var(--space-section) var(--space-lg);
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.custom-solution-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-3xl);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-3xl);
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.custom-solution-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 100% 100%, rgba(var(--accent-gold-rgb), 0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Spotlight glow layer following cursor (shared with pricing cards) */
+.custom-solution-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(550px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-glow-soft, rgba(212, 175, 55, 0.05)), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+    pointer-events: none;
+}
+
+.custom-solution-card:hover::after {
+    opacity: 1;
+}
+
+.custom-info {
+    position: relative;
+}
+
+.custom-info h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: var(--space-md);
+}
+
+.custom-info p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-xl);
+    color: var(--text-secondary);
+}
+
+/* Capabilities Grid with interactive illuminations */
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+}
+
+.capability-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    text-align: center;
+    transition: all var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 52px;
+}
+
+.capability-item svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.capability-item:hover {
+    border-color: var(--accent-gold);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(var(--accent-gold-rgb), 0.08);
+}
