@@ -283,24 +283,7 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
     }
 
     // ------------------------------------------
-    // 6. Contact form (js/pages/contact.js)
-    // ------------------------------------------
-    const form = document.querySelector<HTMLElement>(
-      "[data-argr-contact-form]",
-    );
-    const success = document.querySelector<HTMLElement>(
-      "[data-argr-contact-success]",
-    );
-    const onFormSubmit = (e: Event) => {
-      e.preventDefault(); // browser already validated
-      if (form) form.style.display = "none";
-      success?.classList.add("is-visible");
-    };
-    form?.addEventListener("submit", onFormSubmit);
-    cleanups.push(() => form?.removeEventListener("submit", onFormSubmit));
-
-    // ------------------------------------------
-    // 7. Logos / contact photos that 404 before React attaches onError
+    // 6. Logos / contact photos that 404 before React attaches onError
     //    (the original inline handlers ran while the HTML was still parsing)
     // ------------------------------------------
     const broken = (img: HTMLImageElement) =>
