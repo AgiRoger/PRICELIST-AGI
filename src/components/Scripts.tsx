@@ -283,7 +283,7 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
     }
 
     // ------------------------------------------
-    // 6. Contact form + region tabs (js/pages/contact.js)
+    // 6. Contact form (js/pages/contact.js)
     // ------------------------------------------
     const form = document.querySelector<HTMLElement>(
       "[data-argr-contact-form]",
@@ -298,60 +298,6 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
     };
     form?.addEventListener("submit", onFormSubmit);
     cleanups.push(() => form?.removeEventListener("submit", onFormSubmit));
-
-    const tabs = document.querySelector("[data-argr-contact-tabs]");
-    if (tabs) {
-      const tabList = Array.from(
-        tabs.querySelectorAll<HTMLElement>(".argr-contact-tabs__tab"),
-      );
-      const panels = Array.from(
-        tabs.querySelectorAll<HTMLElement>(".argr-contact-tabs__panel"),
-      );
-      const activateTab = (tab: HTMLElement) => {
-        tabList.forEach((item) => {
-          const active = item === tab;
-          item.classList.toggle("is-active", active);
-          item.setAttribute("aria-selected", active ? "true" : "false");
-          item.tabIndex = active ? 0 : -1;
-        });
-        panels.forEach((panel) =>
-          panel.classList.toggle(
-            "is-active",
-            panel.id === tab.getAttribute("aria-controls"),
-          ),
-        );
-        tab.focus();
-      };
-      const onTabClick = (e: MouseEvent) =>
-        activateTab(e.currentTarget as HTMLElement);
-      const onTabKeyDown = (e: KeyboardEvent) => {
-        const tab = e.currentTarget as HTMLElement;
-        const index = tabList.indexOf(tab);
-        const target =
-          e.key === "ArrowRight"
-            ? tabList[(index + 1) % tabList.length]
-            : e.key === "ArrowLeft"
-              ? tabList[(index - 1 + tabList.length) % tabList.length]
-              : e.key === "Home"
-                ? tabList[0]
-                : e.key === "End"
-                  ? tabList[tabList.length - 1]
-                  : null;
-        if (!target) return;
-        e.preventDefault();
-        activateTab(target);
-      };
-      tabList.forEach((tab) => {
-        tab.addEventListener("click", onTabClick);
-        tab.addEventListener("keydown", onTabKeyDown);
-      });
-      cleanups.push(() =>
-        tabList.forEach((tab) => {
-          tab.removeEventListener("click", onTabClick);
-          tab.removeEventListener("keydown", onTabKeyDown);
-        }),
-      );
-    }
 
     // ------------------------------------------
     // 7. Logos / contact photos that 404 before React attaches onError
