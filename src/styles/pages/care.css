@@ -179,11 +179,6 @@
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     background-color: var(--bg-secondary);
-    background-image:
-        linear-gradient(rgba(var(--accent-gold-rgb), 0.03), rgba(var(--accent-gold-rgb), 0.03)),
-        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-    background-size: auto, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);
     aspect-ratio: 4 / 3;
     min-height: 320px;
 }

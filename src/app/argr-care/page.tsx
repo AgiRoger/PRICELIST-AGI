@@ -1,6 +1,7 @@
 import "../../styles/routes/care.css";
-import Link from "next/link";
+import CareDots from "@/components/CareDots";
 import PageLayout from "@/components/PageLayout";
+import Link from "next/link";
 
 export const metadata = {
   title: "ARGR Care — Layanan Pelanggan Responsif 24 Jam",
@@ -43,10 +44,7 @@ export default function ArgrCarePage() {
                 </div>
               </div>
               <div className="argr-care-media">
-                <img src="" alt="" />
-                <span className="argr-care-media__label">
-                  ARGR / CUSTOMER SUPPORT
-                </span>
+                <CareDots lang="id" />
               </div>
             </div>
           </div>
