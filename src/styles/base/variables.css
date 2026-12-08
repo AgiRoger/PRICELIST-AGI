@@ -41,6 +41,28 @@
     
     /* Accents */
     --accent-gold: #d4af37;
+
+    /* Integration Diagram Variables */
+    --argr-diagram-grid: rgba(255, 255, 255, 0.05);
+    --argr-diagram-line: rgba(255, 255, 255, 0.17);
+    --argr-diagram-line-soft: rgba(255, 255, 255, 0.08);
+    --argr-diagram-accent: #d4af37;
+    --argr-diagram-ink: #f5f5f7;
+    --argr-diagram-label: #a1a1aa;
+    --argr-diagram-node-fill: #0e0e10;
+    --argr-diagram-node-stroke: rgba(255, 255, 255, 0.1);
+    --argr-diagram-hub-fill: rgba(255, 255, 255, 0.025);
+    --argr-diagram-muted: #61616a;
+    
+    /* Integration Diagram Light Theme Variables */
+    --argr-diagram-grid-light: rgba(0, 0, 0, 0.06);
+    --argr-diagram-line-light: rgba(0, 0, 0, 0.17);
+    --argr-diagram-line-soft-light: rgba(0, 0, 0, 0.09);
+    --argr-diagram-ink-light: #0b0b0d;
+    --argr-diagram-label-light: #52525b;
+    --argr-diagram-node-fill-light: #ffffff;
+    --argr-diagram-node-stroke-light: rgba(0, 0, 0, 0.42);
+    --argr-diagram-hub-fill-light: rgba(0, 0, 0, 0.025);
     --accent-gold-rgb: 212, 175, 55;
     --accent-bronze: #c5a880;
     --accent-bronze-light: #e6c875;
@@ -107,4 +129,15 @@
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
     --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
     --shadow-premium: 0 30px 60px -15px rgba(0, 0, 0, 0.07), 0 0 50px rgba(158, 126, 85, 0.02);
+    
+    /* Integration Diagram Light Theme Overrides */
+    --argr-diagram-grid: var(--argr-diagram-grid-light);
+    --argr-diagram-line: var(--argr-diagram-line-light);
+    --argr-diagram-line-soft: var(--argr-diagram-line-soft-light);
+    --argr-diagram-ink: var(--argr-diagram-ink-light);
+    --argr-diagram-label: var(--argr-diagram-label-light);
+    --argr-diagram-node-fill: var(--argr-diagram-node-fill-light);
+    --argr-diagram-node-stroke: var(--argr-diagram-node-stroke-light);
+    --argr-diagram-hub-fill: var(--argr-diagram-hub-fill-light);
+    --argr-diagram-muted: #8e8e96;
 }

@@ -60,7 +60,7 @@
     padding: var(--space-section) var(--space-lg);
     position: relative;
     z-index: 10;
-    max-width: 1400px;
+    max-width: 1440px;
     margin: 0 auto;
 }
 
@@ -70,7 +70,7 @@
     border-radius: var(--radius-xl);
     padding: var(--space-3xl);
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr 1.15fr;
     gap: var(--space-3xl);
     align-items: center;
     position: relative;
@@ -119,41 +119,24 @@
     color: var(--text-secondary);
 }
 
-/* Capabilities Grid with interactive illuminations */
-.capabilities-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
+/* Integration Diagram Container - Filling right column fully */
+.custom-diagram-container {
+    width: 100%;
+    min-width: 0;
+    margin-right: calc(var(--space-xl) * -0.75);
 }
 
-.capability-item {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: var(--space-md);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-secondary);
-    text-align: center;
-    transition: all var(--transition-smooth);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
-    min-height: 52px;
+@media (min-width: 1280px) {
+    .custom-diagram-container {
+        min-width: 680px;
+    }
 }
 
-.capability-item svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-}
-
-.capability-item:hover {
-    border-color: var(--accent-gold);
-    color: var(--text-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(var(--accent-gold-rgb), 0.08);
+@media (max-width: 1024px) {
+    .custom-solution-card {
+        grid-template-columns: 1fr;
+    }
+    .custom-diagram-container {
+        margin-right: 0;
+    }
 }
