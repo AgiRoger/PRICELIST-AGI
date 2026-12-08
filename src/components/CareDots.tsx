@@ -45,10 +45,9 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
     const caption = root.querySelector(".dm-caption") as HTMLDivElement;
     const title = root.querySelector(".dm-title") as HTMLParagraphElement;
     const sub = root.querySelector(".dm-sub") as HTMLParagraphElement;
-    const pauseBtn = root.querySelector(".dm-pause") as HTMLButtonElement;
     const steps = Array.from(root.querySelectorAll(".dm-step"));
 
-    if (!ctx || !caption || !title || !sub || !pauseBtn) return;
+    if (!ctx || !caption || !title || !sub) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const grid = document.createElement("canvas");
@@ -60,7 +59,6 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
     let current = 0,
       elapsed = 0,
       last: number | null = null,
-      paused = false,
       animationFrame: number;
 
     const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -223,8 +221,8 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
     function frame(now: number) {
       const dt = last === null ? 0 : Math.min(now - last, 100) / 1000;
       last = now;
-      if (!paused) elapsed += dt;
-      if (elapsed >= LENGTH && !paused && !reduced) show((current + 1) % DRAW.length);
+      elapsed += dt;
+      if (elapsed >= LENGTH && !reduced) show((current + 1) % DRAW.length);
       draw();
       animationFrame = requestAnimationFrame(frame);
     }
@@ -238,19 +236,10 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
     function applyLang() {
       [title.textContent, sub.textContent] = TEXT[lang].slides[current];
       steps.forEach((s, i) => s.setAttribute("aria-label", TEXT[lang].go + " " + (i + 1)));
-      pauseBtn.setAttribute("aria-label", TEXT[lang].pause);
     }
 
-    function setPaused(value: boolean) {
-      paused = value;
-      root!.classList.toggle("is-paused", value);
-      pauseBtn.setAttribute("aria-pressed", value.toString());
-    }
-
-    pauseBtn.addEventListener("click", () => setPaused(!paused));
     steps.forEach((s, i) =>
       s.addEventListener("click", () => {
-        setPaused(false);
         show(i);
       })
     );
@@ -286,14 +275,6 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
                 <span></span>
               </button>
             ))}
-            <button className="dm-pause" type="button">
-              <svg className="dm-i-pause" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M2 1h3v10H2zM7 1h3v10H7z" />
-              </svg>
-              <svg className="dm-i-play" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M2 1l9 5-9 5z" />
-              </svg>
-            </button>
           </div>
         </div>
       </div>

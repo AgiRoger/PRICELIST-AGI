@@ -97,10 +97,9 @@ export default function ContactStack({ lang }: { lang: "id" | "en" }) {
     const caption = root.querySelector(".isx-caption") as HTMLDivElement;
     const title = root.querySelector(".isx-title") as HTMLParagraphElement;
     const sub = root.querySelector(".isx-sub") as HTMLParagraphElement;
-    const pauseBtn = root.querySelector(".isx-pause") as HTMLButtonElement;
     const dots = Array.from(root.querySelectorAll(".isx-dot")) as HTMLButtonElement[];
 
-    if (!stack || !flow || !caption || !title || !sub || !pauseBtn) return;
+    if (!stack || !flow || !caption || !title || !sub) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let current = 0;
@@ -212,7 +211,6 @@ export default function ContactStack({ lang }: { lang: "id" | "en" }) {
         el.textContent = TEXT[lang].modules[key];
       });
       dots.forEach((d, i) => d.setAttribute("aria-label", TEXT[lang].go + " " + (i + 1)));
-      pauseBtn.setAttribute("aria-label", TEXT[lang].pause);
       writeCaption();
     }
 
@@ -221,14 +219,8 @@ export default function ContactStack({ lang }: { lang: "id" | "en" }) {
     };
     root.addEventListener("animationend", animationEndHandler);
 
-    pauseBtn.addEventListener("click", () => {
-      pauseBtn.setAttribute("aria-pressed", (root as HTMLDivElement).classList.toggle("is-paused").toString());
-    });
-
     dots.forEach((d, i) =>
       d.addEventListener("click", () => {
-        (root as HTMLDivElement).classList.remove("is-paused");
-        pauseBtn.setAttribute("aria-pressed", "false");
         show(i);
       })
     );
@@ -270,14 +262,6 @@ export default function ContactStack({ lang }: { lang: "id" | "en" }) {
               </span>
             </button>
           ))}
-          <button className="isx-pause" type="button">
-            <svg className="isx-i-pause" viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M2 1h3v10H2zM7 1h3v10H7z" />
-            </svg>
-            <svg className="isx-i-play" viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M2 1l9 5-9 5z" />
-            </svg>
-          </button>
         </div>
       </div>
     </div>

@@ -241,37 +241,9 @@ html[data-theme="light"] .isx {
 .isx-dot.is-now i {
   animation: isx-fill var(--dur) linear forwards;
 }
-.isx-pause {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin-left: 0.4em;
-  border-radius: 50%;
-  border: 1px solid var(--isx-line);
-  background: transparent;
-  color: var(--isx-text);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.isx-pause svg {
-  width: 10px;
-  height: 10px;
-  fill: currentColor;
-}
-.isx-pause .isx-i-play,
-.isx.is-paused .isx-pause .isx-i-pause {
-  display: none;
-}
-.isx.is-paused .isx-pause .isx-i-play {
-  display: block;
-}
 .isx button:focus-visible {
   outline: 2px solid var(--isx-gold);
   outline-offset: 2px;
-}
-.isx.is-paused * {
-  animation-play-state: paused !important;
 }
 
 @container (max-width: 400px) {

@@ -113,30 +113,6 @@ html[data-theme="light"] .dm {
 .dm-step[aria-current="true"] span {
   background: var(--dm-gold);
 }
-.dm-pause {
-  width: 26px;
-  height: 26px;
-  margin-left: 0.4em;
-  border-radius: 50%;
-  border: 1px solid var(--dm-line);
-  background: transparent;
-  color: var(--dm-text);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.dm-pause svg {
-  width: 10px;
-  height: 10px;
-  fill: currentColor;
-}
-.dm-pause .dm-i-play,
-.dm.is-paused .dm-pause .dm-i-pause {
-  display: none;
-}
-.dm.is-paused .dm-pause .dm-i-play {
-  display: block;
-}
 .dm button:focus-visible {
   outline: 2px solid var(--dm-gold);
   outline-offset: 2px;
