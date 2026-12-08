@@ -1,5 +1,6 @@
-import "../../styles/routes/contact.css";
+import ContactStack from "@/components/ContactStack";
 import PageLayout from "@/components/PageLayout";
+import "../../styles/routes/contact.css";
 
 export const metadata = {
   title: "Hubungi ARGR — Konsultasi & Informasi Layanan",
@@ -24,12 +25,7 @@ export default function ContactPage() {
           <div className="argr-contact-wrap">
             <div className="argr-contact-card">
               <div className="argr-contact-media argr-contact-media--team">
-                <img
-                  src="/assets/contact/contact-team.png"
-                  alt="ARGR"
-                  loading="lazy"
-                />
-                <span className="argr-contact-media__label">ARGR / TEAM</span>
+                <ContactStack lang="id" />
               </div>
 
               <div className="argr-contact-card__body">
