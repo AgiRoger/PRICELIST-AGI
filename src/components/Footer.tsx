@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { CONTACT_INFO } from "@/data/pricing";
 import { translations } from "@/lib/translations";
 
@@ -16,23 +15,7 @@ export default function Footer({ lang }: FooterProps) {
       <div className="footer-container">
         <div className="footer-brand-column">
           <div className="footer-logo">
-            <img
-              id="footer-logo-img"
-              src="/assets/logo/argr-logo-light.png"
-              alt="ARGR Logo"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = "none";
-                const fallback = document.getElementById(
-                  "footer-logo-fallback",
-                );
-                if (fallback) fallback.style.display = "block";
-              }}
-            />
-            <span
-              id="footer-logo-fallback"
-              className="logo-fallback"
-              style={{ display: "none", fontSize: "1.25rem" }}
-            >
+            <span className="logo-fallback" style={{ fontSize: "1.25rem" }}>
               ARGR
             </span>
           </div>

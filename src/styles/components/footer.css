@@ -26,12 +26,6 @@
     margin-bottom: var(--space-md);
 }
 
-.footer-logo img {
-    height: 100%;
-    width: auto;
-    object-fit: contain;
-}
-
 .footer-brand-desc {
     font-size: 0.875rem;
     color: var(--text-secondary);

@@ -83,7 +83,7 @@ export default function PricingContent({ lang }: { lang: "id" | "en" }) {
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-8 py-12" id="pricing">
       <CardGlow />
-      <PricingTabs lang={lang} tabs={tabs} />
+      <PricingTabs tabs={tabs} />
     </section>
   );
 }

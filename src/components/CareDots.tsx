@@ -165,6 +165,7 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
       if (!ctx) return;
       const w = canvas.clientWidth,
         h = canvas.clientHeight;
+      if (!w || !h) return;
       const ratio = window.devicePixelRatio || 1;
       const scale = Math.min(w / W, h / H);
       const ox = (w - W * scale) / 2,
@@ -218,7 +219,13 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
       });
     }
 
+    let running = false;
+    let ready = false;
+    let visible = true;
+    let disposed = false;
+
     function frame(now: number) {
+      if (!running) return;
       const dt = last === null ? 0 : Math.min(now - last, 100) / 1000;
       last = now;
       elapsed += dt;
@@ -226,6 +233,28 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
       draw();
       animationFrame = requestAnimationFrame(frame);
     }
+
+    function start() {
+      if (running || reduced || !ready || !visible) return;
+      running = true;
+      last = null;
+      animationFrame = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      running = false;
+      cancelAnimationFrame(animationFrame);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else stop();
+      },
+      { threshold: 0.01 },
+    );
+    observer.observe(root);
 
     function readColors() {
       const style = getComputedStyle(root!);
@@ -245,15 +274,20 @@ export default function CareDots({ lang }: { lang: "id" | "en" }) {
     );
 
     document.fonts.ready.then(() => {
+      if (disposed) return;
       readColors();
       build();
       applyLang();
       show(0);
-      animationFrame = requestAnimationFrame(frame);
+      ready = true;
+      if (reduced) draw();
+      else start();
     });
 
     return () => {
-      cancelAnimationFrame(animationFrame);
+      disposed = true;
+      stop();
+      observer.disconnect();
     };
   }, [lang]);
 

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { translations } from "@/lib/translations";
 
 interface NavbarProps {
@@ -28,6 +29,7 @@ export default function Navbar({
   faqHref,
   contactHref,
 }: NavbarProps) {
+  const router = useRouter();
   const isEn = lang === "en";
   const t = translations[lang];
   const prefix = locale ? `/${locale}` : "";
@@ -37,6 +39,32 @@ export default function Navbar({
   const faq = faqHref ?? `${prefix}/faq`;
   const contact = contactHref ?? `${prefix}/contact`;
   const onPricingPage = pricing === "#pricing";
+
+  const home = locale ? `/${locale}` : isEn ? "/index-en" : "/";
+
+  // Logo always goes home, drops any #hash and scrolls to the top, even when
+  // the current page already is the home page.
+  const onLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    )
+      return;
+    e.preventDefault();
+    const path = window.location.pathname.replace(/\/$/, "") || "/";
+    if (path === home) {
+      window.history.replaceState(null, "", home);
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    } else {
+      router.push(home);
+    }
+  };
 
   // Keep ?query and #hash when switching language on [locale] pages.
   const keepState = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -60,28 +88,12 @@ export default function Navbar({
     <header className="brand-header">
       <div className="header-container">
         <Link
-          href={locale ? `/${locale}` : isEn ? "/index-en" : "/"}
+          href={home}
           className="header-logo"
           aria-label={t.nav.homeAria}
+          onClick={onLogoClick}
         >
-          <img
-            id="header-logo-img"
-            src="/assets/logo/argr-logo-light.png"
-            alt="ARGR Logo"
-            onError={(e) => {
-              (e.target as HTMLImageElement).style.display = "none";
-              document
-                .getElementById("header-logo-fallback")
-                ?.style.setProperty("display", "block");
-            }}
-          />
-          <span
-            id="header-logo-fallback"
-            className="logo-fallback"
-            style={{ display: "none" }}
-          >
-            ARGR
-          </span>
+          <span className="logo-fallback">ARGR</span>
         </Link>
 
         <nav

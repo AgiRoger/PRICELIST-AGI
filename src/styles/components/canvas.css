@@ -35,6 +35,22 @@
     border-radius: var(--radius-full);
     filter: blur(120px);
     mix-blend-mode: screen;
+    /* Kept on its own layer so the expensive blur is rasterised once and the
+       drift is only a compositor transform. */
+    will-change: transform;
+    animation: orb-drift 21s linear infinite;
+}
+
+@keyframes orb-drift {
+    0% { transform: translate3d(15px, 0, 0); }
+    12.5% { transform: translate3d(10.61px, 10.61px, 0); }
+    25% { transform: translate3d(0, 15px, 0); }
+    37.5% { transform: translate3d(-10.61px, 10.61px, 0); }
+    50% { transform: translate3d(-15px, 0, 0); }
+    62.5% { transform: translate3d(-10.61px, -10.61px, 0); }
+    75% { transform: translate3d(0, -15px, 0); }
+    87.5% { transform: translate3d(10.61px, -10.61px, 0); }
+    100% { transform: translate3d(15px, 0, 0); }
 }
 
 [data-theme="light"] .glow-orb {
@@ -56,6 +72,7 @@
     width: 600px;
     height: 600px;
     background: radial-gradient(circle, rgba(138, 110, 75, 0.08) 0%, transparent 70%);
+    animation-delay: -5s;
 }
 
 .glow-orb-3 {
@@ -64,4 +81,11 @@
     width: 550px;
     height: 550px;
     background: radial-gradient(circle, rgba(var(--accent-gold-rgb), 0.1) 0%, transparent 70%);
+    animation-delay: -10s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow-orb {
+        animation: none;
+    }
 }

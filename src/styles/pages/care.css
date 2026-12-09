@@ -180,7 +180,6 @@
     border: 1px solid var(--border-color);
     background-color: var(--bg-secondary);
     aspect-ratio: 4 / 3;
-    min-height: 320px;
 }
 
 .argr-care-media__label {

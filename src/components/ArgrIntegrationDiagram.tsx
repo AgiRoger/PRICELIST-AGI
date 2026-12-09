@@ -340,10 +340,6 @@ export default function ArgrIntegrationDiagram({ lang }: ArgrIntegrationDiagramP
           const rawLabel = lang === "en" ? node.labelEn : node.labelId;
           const { line1, line2 } = getLabelLines(rawLabel);
 
-          // Calculate exact vector from node start (x1, y1) to hub end (x2, y2)
-          const dxVal = node.x2 - node.x1;
-          const dyVal = node.y2 - node.y1;
-
           return (
             <g
               key={node.p}

@@ -2,7 +2,7 @@ import "../../../styles/routes/harga.css";
 import { notFound } from "next/navigation";
 import PageLayout from "@/components/PageLayout";
 import PricingContent from "@/components/PricingContent";
-import { isLocale, translations } from "@/lib/translations";
+import { isLocale } from "@/lib/translations";
 
 interface HargaPageProps {
   params: Promise<{ locale: string }>;

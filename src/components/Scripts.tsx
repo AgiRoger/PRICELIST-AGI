@@ -14,25 +14,10 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
     // 1. Theme Controller (js/core/theme.js)
     // ------------------------------------------
     const themeToggleBtn = document.getElementById("theme-toggle-btn");
-    const headerLogo = document.getElementById("header-logo-img");
-    const footerLogo = document.getElementById("footer-logo-img");
-
-    const LIGHT_LOGO = "/assets/logo/argr-logo-dark.png";
-    const DARK_LOGO = "/assets/logo/argr-logo-light.png";
 
     const applyTheme = (theme: string) => {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem("argr-theme", theme);
-      if (headerLogo)
-        headerLogo.setAttribute(
-          "src",
-          theme === "light" ? LIGHT_LOGO : DARK_LOGO,
-        );
-      if (footerLogo)
-        footerLogo.setAttribute(
-          "src",
-          theme === "light" ? LIGHT_LOGO : DARK_LOGO,
-        );
     };
 
     const savedTheme = localStorage.getItem("argr-theme");
@@ -233,25 +218,8 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
     );
 
     // ------------------------------------------
-    // 4. Ambient floating orbs
+    // 4. Ambient floating orbs — pure CSS now (canvas.css), so no rAF loop
     // ------------------------------------------
-    const floats = document.querySelectorAll<HTMLElement>(
-      ".ambient-glows .glow-orb",
-    );
-    let tick = 0;
-    let frame = 0;
-    if (floats.length > 0) {
-      const animateAmbientGlows = () => {
-        tick += 0.005;
-        floats.forEach((orb, index) => {
-          const offset = index * 1.5;
-          orb.style.transform = `translate3d(${Math.cos(tick + offset) * 15}px, ${Math.sin(tick + offset) * 15}px, 0)`;
-        });
-        frame = requestAnimationFrame(animateAmbientGlows);
-      };
-      frame = requestAnimationFrame(animateAmbientGlows);
-    }
-    cleanups.push(() => cancelAnimationFrame(frame));
 
     // ------------------------------------------
     // 5. FAQ accordion (js/pages/faq.js)
@@ -281,27 +249,8 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
     }
 
     // ------------------------------------------
-    // 6. Logos / contact photos that 404 before React attaches onError
-    //    (the original inline handlers ran while the HTML was still parsing)
+    // 6. (removed) Logos are static text now, so there is nothing to swap
     // ------------------------------------------
-    const broken = (img: HTMLImageElement) =>
-      img.complete && img.naturalWidth === 0;
-    const revealLogoFallback = (imgId: string, fallbackId: string) => {
-      const img = document.getElementById(imgId) as HTMLImageElement | null;
-      if (!img || !broken(img)) return;
-      img.style.display = "none";
-      const fallback = document.getElementById(fallbackId);
-      if (fallback) fallback.style.display = "block";
-    };
-    revealLogoFallback("header-logo-img", "header-logo-fallback");
-    revealLogoFallback("footer-logo-img", "footer-logo-fallback");
-    document
-      .querySelectorAll<HTMLImageElement>(".argr-contact-media img")
-      .forEach((img) => {
-        if (!broken(img)) return;
-        img.style.display = "none";
-        img.parentElement?.classList.add("is-empty");
-      });
 
     return () => cleanups.forEach((fn) => fn());
   }, [lang]);

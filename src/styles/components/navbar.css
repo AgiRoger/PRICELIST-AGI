@@ -32,14 +32,7 @@
     align-items: center;
 }
 
-.header-logo img {
-    height: 100%;
-    width: auto;
-    object-fit: contain;
-    transition: filter var(--transition-smooth);
-}
-
-/* Fallback pure text logo if assets aren't loaded yet */
+/* Text logo */
 .logo-fallback {
     font-size: 1.5rem;
     font-weight: 700;

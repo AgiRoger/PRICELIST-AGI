@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, startTransition, type ReactNode } from "react";
-import { PRICING_TABS, WEBSITE_TAB_DATA, CUSTOM_TAB_DATA } from "@/data/pricing";
+import { WEBSITE_TAB_DATA, CUSTOM_TAB_DATA } from "@/data/pricing";
 import "@/styles/components/PricingTabs.css";
 
 type TabKey = "pos" | "website" | "custom";
@@ -13,7 +13,6 @@ interface TabPanel {
 }
 
 interface PricingTabsProps {
-  lang: "id" | "en";
   tabs: TabPanel[];
 }
 
@@ -116,7 +115,7 @@ export { WebsiteTab, CustomTab };
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-export default function PricingTabs({ lang, tabs }: PricingTabsProps) {
+export default function PricingTabs({ tabs }: PricingTabsProps) {
   const [active, setActive] = useState<TabKey>(tabs[0].key);
   const [shown, setShown] = useState<TabKey>(tabs[0].key);
   const pill = useRef<HTMLSpanElement>(null);
