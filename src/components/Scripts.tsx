@@ -175,7 +175,7 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
     });
 
     // ------------------------------------------
-    // 3. Scroll reveals + card spotlight (js/pages/pricing.js)
+    // 3. Scroll reveals + custom solution card spotlight (js/pages/pricing.js)
     // ------------------------------------------
     const revealElements = [
       ".pricing-hero",
@@ -221,9 +221,7 @@ export default function Scripts({ lang }: { lang: "id" | "en" }) {
       card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
     };
     const spotlightCards = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        ".card-spotlight, .custom-solution-card",
-      ),
+      document.querySelectorAll<HTMLElement>(".custom-solution-card"),
     );
     spotlightCards.forEach((card) =>
       card.addEventListener("mousemove", onCardMouseMove),

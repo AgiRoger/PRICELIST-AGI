@@ -7,3 +7,18 @@
 @import "../styles/components/canvas.css";
 @import "../styles/components/toggle.css";
 @import "../styles/components/lang-switch.css";
+
+.glow-card { position: relative; isolation: isolate; --glow: rgba(231,184,75,.14); }
+html[data-theme="light"] .glow-card { --glow: rgba(201,161,74,.17); }
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(300px circle at var(--gx, 50%) var(--gy, 50%), var(--glow), transparent 100%);
+  opacity: 0;
+  transition: opacity .15s;
+}
+.glow-card:hover::after { opacity: 1; }

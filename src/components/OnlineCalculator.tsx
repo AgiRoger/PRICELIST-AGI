@@ -54,7 +54,7 @@ export default function OnlineCalculator({
 
   return (
     <section className="calc-section" id="online-calculator">
-      <div className="calc-card">
+      <div className="calc-card glow-card">
         <div className="calc-left">
           <span className="calc-eyebrow">{t.eyebrow}</span>
           <h2 className="calc-title">

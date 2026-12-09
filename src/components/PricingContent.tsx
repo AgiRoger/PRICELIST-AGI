@@ -1,4 +1,5 @@
 import OnlineCalculator from "@/components/OnlineCalculator";
+import CardGlow from "@/components/CardGlow";
 import PricingCard from "@/components/PricingCard";
 import PricingTabs, { WebsiteTab, CustomTab } from "@/components/PricingTabs";
 import { PRICING, PRICING_TABS } from "@/data/pricing";
@@ -24,7 +25,7 @@ export default function PricingContent({ lang }: { lang: "id" | "en" }) {
         <p className="supreme-intro__text">{ready.introText}</p>
       </div>
 
-      <div className="supreme-banner card-spotlight">
+      <div className="supreme-banner glow-card">
         <div className="supreme-banner__inner">
           <div className="supreme-banner__copy">
             <span className="supreme-banner__badge">
@@ -81,6 +82,7 @@ export default function PricingContent({ lang }: { lang: "id" | "en" }) {
 
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-8 py-12" id="pricing">
+      <CardGlow />
       <PricingTabs lang={lang} tabs={tabs} />
     </section>
   );

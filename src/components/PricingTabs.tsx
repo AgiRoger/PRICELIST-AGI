@@ -29,7 +29,7 @@ function WebsiteTab({ lang }: { lang: "id" | "en" }) {
       {data.plans.map((plan, idx) => (
         <article
           key={plan.title}
-          className="pricing-tabs__card"
+          className="pricing-tabs__card glow-card"
           role="listitem"
           style={{ "--d": `${(idx * 0.12 + 0.05).toFixed(2)}s` } as React.CSSProperties}
         >
@@ -76,7 +76,7 @@ function CustomTab({ lang }: { lang: "id" | "en" }) {
         {data.plans.map((plan, idx) => (
           <article
             key={plan.title}
-            className="pricing-tabs__card"
+            className="pricing-tabs__card glow-card"
             role="listitem"
             style={{ "--d": `${(idx * 0.12 + 0.05).toFixed(2)}s` } as React.CSSProperties}
           >
