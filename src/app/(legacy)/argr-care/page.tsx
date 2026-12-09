@@ -1,4 +1,4 @@
-import "../../styles/routes/care.css";
+import "../../../styles/routes/care.css";
 import CareDots from "@/components/CareDots";
 import PageLayout from "@/components/PageLayout";
 import Link from "next/link";

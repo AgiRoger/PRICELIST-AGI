@@ -2,13 +2,14 @@
 
 import React from "react";
 import { CONTACT_INFO } from "@/data/pricing";
+import { translations } from "@/lib/translations";
 
 interface FooterProps {
   lang: "id" | "en";
 }
 
 export default function Footer({ lang }: FooterProps) {
-  const isEn = lang === "en";
+  const t = translations[lang];
 
   return (
     <footer className="brand-footer">
@@ -36,16 +37,14 @@ export default function Footer({ lang }: FooterProps) {
             </span>
           </div>
           <p className="footer-brand-desc">
-            {isEn
-              ? "ARGR provides POS systems, ERP, and business integrations for companies that need large-scale operational systems."
-              : "ARGR menyediakan sistem kasir, ERP, dan integrasi bisnis untuk perusahaan yang membutuhkan sistem operasional berskala besar."}
+            {t.footer.brandDesc}
           </p>
         </div>
 
         <div className="footer-links-column">
           <div>
             <h4 className="footer-group-title">
-              {isEn ? "Contact Us" : "Hubungi Kami"}
+              {t.footer.contactTitle}
             </h4>
             <ul>
               <li className="footer-list-item">
@@ -71,7 +70,7 @@ export default function Footer({ lang }: FooterProps) {
 
           <div>
             <h4 className="footer-group-title">
-              {isEn ? "Social Media" : "Sosial Media"}
+              {t.footer.socialTitle}
             </h4>
             <ul>
               <li className="footer-list-item">
@@ -90,8 +89,8 @@ export default function Footer({ lang }: FooterProps) {
       </div>
 
       <div className="footer-bottom">
-        <span>&copy; 2026 ARGR Digital Agency. All rights reserved.</span>
-        <span>Crafted for high-performance operations.</span>
+        <span>{t.footer.copyright}</span>
+        <span>{t.footer.crafted}</span>
       </div>
     </footer>
   );

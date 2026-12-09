@@ -7,6 +7,8 @@ import Scripts from "@/components/Scripts";
 
 interface PageLayoutProps {
   lang: "id" | "en";
+  /** Set on [locale] pages so nav links get the /id or /en prefix. */
+  locale?: "id" | "en";
   idHref: string;
   enHref: string;
   pricingHref?: string;
@@ -19,6 +21,7 @@ interface PageLayoutProps {
 /** Everything the original pages had outside <main>: canvas, nav, footer, scripts. */
 export default function PageLayout({
   lang,
+  locale,
   idHref,
   enHref,
   pricingHref,
@@ -38,6 +41,7 @@ export default function PageLayout({
 
       <Navbar
         lang={lang}
+        locale={locale}
         idHref={idHref}
         enHref={enHref}
         pricingHref={pricingHref}

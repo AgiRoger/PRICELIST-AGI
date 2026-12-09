@@ -1,4 +1,4 @@
-import "../../styles/routes/faq.css";
+import "../../../styles/routes/faq.css";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 

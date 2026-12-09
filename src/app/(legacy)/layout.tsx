@@ -1,4 +1,4 @@
-import "./globals.css";
+import "../globals.css";
 
 // Title/description live in each page's metadata, exactly like the original <head>.
 export default function RootLayout({

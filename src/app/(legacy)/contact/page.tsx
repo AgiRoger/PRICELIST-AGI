@@ -1,6 +1,6 @@
 import ContactStack from "@/components/ContactStack";
 import PageLayout from "@/components/PageLayout";
-import "../../styles/routes/contact.css";
+import "../../../styles/routes/contact.css";
 
 export const metadata = {
   title: "Hubungi ARGR — Konsultasi & Informasi Layanan",
