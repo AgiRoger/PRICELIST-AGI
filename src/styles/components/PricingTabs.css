@@ -199,17 +199,30 @@
 
 .pricing-tabs__features li {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
   animation: slide-in 0.5s ease backwards;
   animation-delay: calc(var(--d, 0s) + 0.25s + var(--j, 0) * 0.09s);
 }
 
-.pricing-tabs__check {
+/* Shared "+" marker for feature lists (Website/Custom, POS cards, Supreme). 
+   Fixed 1-line box + flex-start anchor = stays aligned to the first line even
+   when the text wraps; transform-origin center keeps hover rotation in place. */
+.pricing-plus {
   color: var(--accent-gold);
   font-weight: 600;
-  flex-shrink: 0;
-  display: inline-block;
+  flex: 0 0 1.5em;
+  width: 1.5em;
+  height: 1.5em; /* square = no bounding-box jump during rotation */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  line-height: 1;
+  transform-origin: center;
+  transform: rotate(0deg);
   transition: transform 0.35s ease;
+  user-select: none;
 }
 
 .pricing-tabs__cta {
@@ -267,39 +280,34 @@
       box-shadow: 0 22px 40px -24px var(--accent-gold);
     }
 
-    /* Plus sign rotation on card hover */
-    .pricing-tabs__panels .grid > div:hover .supreme-banner__check,
-    .pricing-tabs__card:hover .pricing-tabs__check,
-    .pricing-tabs__panels .supreme-banner:hover .supreme-banner__check {
-      transform: rotate(90deg);
-    }
-
-    /* POS card feature items plus rotation */
-    .pricing-tabs__pos-panel .grid > div:hover li .supreme-banner__check {
+    /* Plus sign rotation on card hover (all tabs) */
+    .pricing-tabs__card:hover .pricing-plus,
+    .pricing-tabs__pos-card:hover .pricing-plus,
+    .supreme-banner:hover .pricing-plus {
       transform: rotate(90deg);
     }
 
     /* CTA buttons hover: filled outline, active scale */
-    .pricing-tabs__panels a[href*="wa.me"],
-    .pricing-tabs__panels .supreme-banner__buy a,
-    .pricing-tabs__panels #online-cta-link,
-    .pricing-tabs__panels #supreme-cta-link,
+    .pt-panel a[href*="wa.me"],
+    .pt-panel .supreme-banner__buy a,
+    .pt-panel #online-cta-link,
+    .pt-panel #supreme-cta-link,
     .pricing-tabs__cta {
       transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
     }
-    .pricing-tabs__panels a[href*="wa.me"]:hover,
-    .pricing-tabs__panels .supreme-banner__buy a:hover,
-    .pricing-tabs__panels #online-cta-link:hover,
-    .pricing-tabs__panels #supreme-cta-link:hover,
+    .pt-panel a[href*="wa.me"]:hover,
+    .pt-panel .supreme-banner__buy a:hover,
+    .pt-panel #online-cta-link:hover,
+    .pt-panel #supreme-cta-link:hover,
     .pricing-tabs__cta:hover {
       background: var(--accent-gold);
       border-color: var(--accent-gold);
       color: var(--bg-primary);
     }
-    .pricing-tabs__panels a[href*="wa.me"]:active,
-    .pricing-tabs__panels .supreme-banner__buy a:active,
-    .pricing-tabs__panels #online-cta-link:active,
-    .pricing-tabs__panels #supreme-cta-link:active,
+    .pt-panel a[href*="wa.me"]:active,
+    .pt-panel .supreme-banner__buy a:active,
+    .pt-panel #online-cta-link:active,
+    .pt-panel #supreme-cta-link:active,
     .pricing-tabs__cta:active {
       transform: scale(0.97);
     }
@@ -321,63 +329,50 @@
 /* Remove overflow:hidden on hover to allow glow to show */
 @media (hover: hover) {
   @media not all and (prefers-reduced-motion: reduce) {
-    .pricing-tabs__pos-panel .grid > div:hover,
-    .pricing-tabs__pos-panel .supreme-banner:hover {
+    .pricing-tabs__pos-card:hover,
+    .supreme-banner:hover {
       overflow: visible;
     }
   }
 }
 
-/* Entrance animations for POS cards (via nth-child since we can't edit component) */
-.pricing-tabs__pos-panel .grid > div:nth-child(1) {
+/* Entrance animations for POS cards */
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(1) {
   animation: card-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: 0.05s;
 }
-.pricing-tabs__pos-panel .grid > div:nth-child(2) {
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(2) {
   animation: card-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: 0.17s;
 }
-.pricing-tabs__pos-panel .supreme-banner {
+.pt-panel .supreme-banner {
   animation: card-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: 0.29s;
 }
 
-/* Plus sign transition & rotation for POS feature items on card hover */
-.pricing-tabs__pos-panel .grid > div li span:first-child,
-.pricing-tabs__pos-panel .supreme-banner .supreme-banner__check {
-  display: inline-block;
-  transition: transform 0.35s ease;
-}
+/* (plus marker base/hover handled by .pricing-plus above) */
 
-@media (hover: hover) {
-  @media not all and (prefers-reduced-motion: reduce) {
-    .pricing-tabs__pos-panel .grid > div:hover li span:first-child,
-    .pricing-tabs__pos-panel .supreme-banner:hover .supreme-banner__check {
-      transform: rotate(90deg);
-    }
-  }
-}
-
-/* Feature item staggered slide-in for POS panel */
-.pricing-tabs__pos-panel li {
+/* Feature item staggered slide-in for POS cards / Supreme */
+.pt-panel .pricing-tabs__pos-card li,
+.pt-panel .supreme-banner li {
   animation: slide-in 0.5s ease backwards;
 }
-.pricing-tabs__pos-panel .grid > div:nth-child(1) li:nth-child(1) { animation-delay: 0.30s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(1) li:nth-child(2) { animation-delay: 0.39s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(1) li:nth-child(3) { animation-delay: 0.48s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(1) li:nth-child(4) { animation-delay: 0.57s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(1) li:nth-child(5) { animation-delay: 0.66s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(1) li:nth-child(1) { animation-delay: 0.30s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(1) li:nth-child(2) { animation-delay: 0.39s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(1) li:nth-child(3) { animation-delay: 0.48s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(1) li:nth-child(4) { animation-delay: 0.57s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(1) li:nth-child(5) { animation-delay: 0.66s; }
 
-.pricing-tabs__pos-panel .grid > div:nth-child(2) li:nth-child(1) { animation-delay: 0.42s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(2) li:nth-child(2) { animation-delay: 0.51s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(2) li:nth-child(3) { animation-delay: 0.60s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(2) li:nth-child(4) { animation-delay: 0.69s; }
-.pricing-tabs__pos-panel .grid > div:nth-child(2) li:nth-child(5) { animation-delay: 0.78s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(2) li:nth-child(1) { animation-delay: 0.42s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(2) li:nth-child(2) { animation-delay: 0.51s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(2) li:nth-child(3) { animation-delay: 0.60s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(2) li:nth-child(4) { animation-delay: 0.69s; }
+.pt-panel .grid > .pricing-tabs__pos-card:nth-child(2) li:nth-child(5) { animation-delay: 0.78s; }
 
-.pricing-tabs__pos-panel .supreme-banner li:nth-child(1) { animation-delay: 0.54s; }
-.pricing-tabs__pos-panel .supreme-banner li:nth-child(2) { animation-delay: 0.63s; }
-.pricing-tabs__pos-panel .supreme-banner li:nth-child(3) { animation-delay: 0.72s; }
-.pricing-tabs__pos-panel .supreme-banner li:nth-child(4) { animation-delay: 0.81s; }
+.pt-panel .supreme-banner li:nth-child(1) { animation-delay: 0.54s; }
+.pt-panel .supreme-banner li:nth-child(2) { animation-delay: 0.63s; }
+.pt-panel .supreme-banner li:nth-child(3) { animation-delay: 0.72s; }
+.pt-panel .supreme-banner li:nth-child(4) { animation-delay: 0.81s; }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -401,12 +396,11 @@
     transition: none !important;
   }
   .pricing-tabs__features li,
-  .pricing-tabs__pos-panel li {
+  .pt-panel .pricing-tabs__pos-card li,
+  .pt-panel .supreme-banner li {
     animation: none !important;
   }
-  .pricing-tabs__check,
-  .pricing-tabs__pos-panel .grid > div li span:first-child,
-  .pricing-tabs__pos-panel .supreme-banner .supreme-banner__check {
+  .pricing-plus {
     transition: none !important;
   }
   .pricing-tabs__cta {
@@ -418,14 +412,15 @@
   .pricing-tabs__foot {
     animation: none !important;
   }
-  .pricing-tabs__panels .grid > div,
-  .pricing-tabs__panels .supreme-banner {
+  .pricing-tabs__pos-card,
+  .supreme-banner,
+  .calc-card {
     transition: none !important;
   }
-  .pricing-tabs__panels a[href*="wa.me"],
-  .pricing-tabs__panels .supreme-banner__buy a,
-  .pricing-tabs__panels #online-cta-link,
-  .pricing-tabs__panels #supreme-cta-link {
+  .pt-panel a[href*="wa.me"],
+  .pt-panel .supreme-banner__buy a,
+  .pt-panel #online-cta-link,
+  .pt-panel #supreme-cta-link {
     transition: none !important;
   }
 }

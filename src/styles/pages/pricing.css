@@ -115,12 +115,6 @@
     color: var(--text-secondary);
 }
 
-.supreme-banner__check {
-    flex-shrink: 0;
-    color: var(--accent-gold);
-    font-weight: 500;
-    font-family: var(--font-sans);
-}
 
 .supreme-banner__buy {
     display: flex;

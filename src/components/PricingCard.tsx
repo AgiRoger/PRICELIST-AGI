@@ -58,7 +58,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
                 key={feature}
                 className="flex items-start gap-3 text-neutral-400 text-sm m-0"
               >
-                <span className="text-[#e6c875] font-medium select-none flex-shrink-0">
+                <span className="pricing-plus select-none" aria-hidden="true">
                   +
                 </span>
                 <span>{feature}</span>
@@ -117,7 +117,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
               key={feature}
               className="flex items-start gap-3 text-neutral-400 text-sm m-0"
             >
-              <span className="text-[#e6c875] font-medium select-none flex-shrink-0">
+              <span className="pricing-plus select-none" aria-hidden="true">
                 +
               </span>
               <span>{feature}</span>

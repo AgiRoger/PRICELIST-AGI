@@ -43,7 +43,7 @@ function WebsiteTab({ lang }: { lang: "id" | "en" }) {
             <ul className="pricing-tabs__features">
               {plan.features.map((feature, j) => (
                 <li key={feature} style={{ "--j": j } as React.CSSProperties}>
-                  <span className="pricing-tabs__check">+</span>
+                  <span className="pricing-plus" aria-hidden="true">+</span>
                   <span>{feature}</span>
                 </li>
               ))}
@@ -89,7 +89,7 @@ function CustomTab({ lang }: { lang: "id" | "en" }) {
             <ul className="pricing-tabs__features">
               {plan.features.map((feature, j) => (
                 <li key={feature} style={{ "--j": j } as React.CSSProperties}>
-                  <span className="pricing-tabs__check">+</span>
+                  <span className="pricing-plus" aria-hidden="true">+</span>
                   <span>{feature}</span>
                 </li>
               ))}

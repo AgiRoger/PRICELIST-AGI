@@ -39,7 +39,7 @@ export default function PricingContent({ lang }: { lang: "id" | "en" }) {
             <ul className="supreme-banner__features">
               {ready.features.map((feature) => (
                 <li key={feature} className="supreme-banner__feature">
-                  <span className="supreme-banner__check">+</span>
+                  <span className="pricing-plus" aria-hidden="true">+</span>
                   <span>{feature}</span>
                 </li>
               ))}
