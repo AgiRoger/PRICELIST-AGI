@@ -68,6 +68,8 @@ export default function PricingContent({ lang }: { lang: "id" | "en" }) {
           </div>
         </div>
       </div>
+
+      <OnlineCalculator lang={lang} />
     </>
   );
 
@@ -80,7 +82,6 @@ export default function PricingContent({ lang }: { lang: "id" | "en" }) {
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-8 py-12" id="pricing">
       <PricingTabs lang={lang} tabs={tabs} />
-      <OnlineCalculator lang={lang} />
     </section>
   );
 }

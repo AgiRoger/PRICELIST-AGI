@@ -71,39 +71,41 @@ function CustomTab({ lang }: { lang: "id" | "en" }) {
       : "https://wa.me/6283126043763?text=Hello%20ARGR%2C%20I%20am%20interested%20in%20a%20Custom%20System";
 
   return (
-    <div className="pricing-tabs__grid" role="list">
-      {data.plans.map((plan, idx) => (
-        <article
-          key={plan.title}
-          className="pricing-tabs__card"
-          role="listitem"
-          style={{ "--d": `${(idx * 0.12 + 0.05).toFixed(2)}s` } as React.CSSProperties}
-        >
-          <h2>{plan.title}</h2>
-          <div className="pricing-tabs__eyebrow">{plan.type}</div>
-          <div className="pricing-tabs__price">{plan.price}</div>
-          <p className="pricing-tabs__note">{plan.note}</p>
-          <ul className="pricing-tabs__features">
-            {plan.features.map((feature, j) => (
-              <li key={feature} style={{ "--j": j } as React.CSSProperties}>
-                <span className="pricing-tabs__check">+</span>
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-          <a
-            className="pricing-tabs__cta no-underline"
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <div className="pricing-tabs__grid" role="list">
+        {data.plans.map((plan, idx) => (
+          <article
+            key={plan.title}
+            className="pricing-tabs__card"
+            role="listitem"
+            style={{ "--d": `${(idx * 0.12 + 0.05).toFixed(2)}s` } as React.CSSProperties}
           >
-            <span>{plan.cta}</span>
-            <span className="pricing-tabs__cta-arrow" aria-hidden="true">→</span>
-          </a>
-        </article>
-      ))}
+            <h2>{plan.title}</h2>
+            <div className="pricing-tabs__eyebrow">{plan.type}</div>
+            <div className="pricing-tabs__price">{plan.price}</div>
+            <p className="pricing-tabs__note">{plan.note}</p>
+            <ul className="pricing-tabs__features">
+              {plan.features.map((feature, j) => (
+                <li key={feature} style={{ "--j": j } as React.CSSProperties}>
+                  <span className="pricing-tabs__check">+</span>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              className="pricing-tabs__cta no-underline"
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{plan.cta}</span>
+              <span className="pricing-tabs__cta-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
       <p className="pricing-tabs__foot">{data.foot}</p>
-    </div>
+    </>
   );
 }
 
