@@ -7,7 +7,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
   // Paket Online punya badge cloud + blok langganan bulanan; Offline hanya harga sekali bayar
   if (pkg.setupFeeFormatted) {
     return (
-      <div className="bg-[#121214] border border-solid border-neutral-800 rounded-2xl p-8 flex flex-col justify-between h-full relative overflow-hidden transition-all duration-300 hover:border-neutral-700 hover:-translate-y-1 card-spotlight">
+      <div className="pricing-tabs__pos-card bg-[#121214] border border-solid border-neutral-800 rounded-2xl p-8 flex flex-col justify-between h-full relative overflow-hidden card-spotlight">
         <div className="absolute top-6 right-6 flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 bg-[#e6c875] rounded-full animate-pulse"></span>
           <span className="text-[#e6c875] text-[9px] uppercase tracking-[0.2em] font-semibold">
@@ -82,7 +82,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
   }
 
   return (
-    <div className="bg-[#0e0e10] border border-solid border-neutral-800/80 rounded-2xl p-8 flex flex-col justify-between h-full relative overflow-hidden transition-all duration-300 hover:border-neutral-700 hover:-translate-y-1 card-spotlight">
+    <div className="pricing-tabs__pos-card bg-[#0e0e10] border border-solid border-neutral-800/80 rounded-2xl p-8 flex flex-col justify-between h-full relative overflow-hidden card-spotlight">
       <div>
         <div className="mb-6">
           <span className="text-neutral-500 text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block m-0">

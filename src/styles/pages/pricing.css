@@ -541,7 +541,8 @@
     color: var(--accent-gold) !important;
 }
 
-[data-theme="light"] [class~="border-neutral-800"],
-[data-theme="light"] [class~="border-neutral-800/80"] {
+/* let the shared card hover border (gold) win on POS cards */
+[data-theme="light"] [class~="border-neutral-800"]:not(.pricing-tabs__pos-card:hover),
+[data-theme="light"] [class~="border-neutral-800/80"]:not(.pricing-tabs__pos-card:hover) {
     border-color: var(--border-color) !important;
 }
