@@ -53,56 +53,66 @@ export const PRICING_TABS = {
 // Website tab data (from reference)
 export const WEBSITE_TAB_DATA: Record<"id" | "en", WebsiteTabData> = {
   id: {
+    foot: "*Alamat website (contoh: namausaha.com) dan biaya perpanjangannya dibayar terpisah.",
     plans: [
       {
-        title: "Website Perusahaan",
-        type: "Sekali implementasi",
-        price: "3.000.000",
-        note: "Situs responsif yang rapi untuk bisnis Anda.",
+        title: "Website Profil",
+        type: "Sekali bayar",
+        price: "1.500.000",
+        note: "Cocok untuk portofolio, freelancer, fotografer, kontraktor, dan jasa lainnya.",
         features: [
-          "Desain responsif",
-          "Setup domain & hosting",
-          "Tombol kontak & WhatsApp",
+          "Sampai 5 halaman (Beranda, Tentang, Karya, Kontak)",
+          "Tampil rapi di HP dan komputer",
+          "Tombol chat WhatsApp langsung",
+          "Revisi 2 kali jika ada yang kurang pas",
+          "Selesai dalam 5-7 hari kerja",
         ],
         cta: "Tanya paket",
       },
       {
-        title: "E-commerce",
-        type: "Sekali implementasi",
-        price: "6.000.000",
-        note: "Jualan online, tersinkron dengan stok Anda.",
+        title: "Website Bisnis",
+        type: "Sekali bayar",
+        price: "2.500.000",
+        note: "Cocok untuk homestay, kafe, salon, barbershop, laundry, bengkel, dan usaha sejenis.",
         features: [
-          "Toko online dengan pembayaran",
-          "Integrasi marketplace",
-          "Terhubung ke inventori ARGR",
+          "Sampai 10 halaman dengan foto-foto usaha Anda",
+          "Daftar menu, layanan, atau kamar lengkap dengan harga",
+          "Pelanggan bisa pesan lewat WhatsApp dan lihat lokasi di peta",
+          "Mudah ditemukan saat dicari di Google",
+          "Revisi 3 kali, selesai dalam 7-10 hari kerja",
         ],
         cta: "Tanya paket",
       },
     ],
   },
   en: {
+    foot: "*The website address (for example: namausaha.com) and its renewal fee are paid separately.",
     plans: [
       {
-        title: "Company Website",
-        type: "One-time implementation",
-        price: "3.000.000",
-        note: "A clean, responsive site for your business.",
+        title: "Profile Website",
+        type: "One-time payment",
+        price: "1.500.000",
+        note: "Great for portfolios, freelancers, photographers, contractors, and other services.",
         features: [
-          "Responsive design",
-          "Domain & hosting setup",
-          "Contact & WhatsApp button",
+          "Up to 5 pages (Home, About, Work, Contact)",
+          "Looks neat on phones and computers",
+          "Direct WhatsApp chat button",
+          "2 revisions if something is not quite right",
+          "Done in 5-7 working days",
         ],
         cta: "Ask about this plan",
       },
       {
-        title: "E-commerce",
-        type: "One-time implementation",
-        price: "6.000.000",
-        note: "Sell online, synced with your stock.",
+        title: "Business Website",
+        type: "One-time payment",
+        price: "2.500.000",
+        note: "Great for homestays, cafes, salons, barbershops, laundries, auto repair shops, and similar businesses.",
         features: [
-          "Online store with payments",
-          "Marketplace integration",
-          "Linked to ARGR inventory",
+          "Up to 10 pages with photos of your business",
+          "A complete menu, service, or room list with prices",
+          "Customers can order via WhatsApp and see your location on a map",
+          "Easy to find when people search on Google",
+          "3 revisions, done in 7-10 working days",
         ],
         cta: "Ask about this plan",
       },
@@ -149,6 +159,7 @@ export const CUSTOM_TAB_DATA: Record<"id" | "en", CustomTabData> = {
 };
 
 export type WebsiteTabData = {
+  foot: string;
   plans: WebsitePlan[];
 };
 
