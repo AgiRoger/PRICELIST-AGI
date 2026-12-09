@@ -35,6 +35,146 @@ export type ReadyPackageData = {
   ctaHref: string;
 };
 
+export const PRICING_TABS = {
+  id: {
+    pos: "POS",
+    website: "Website",
+    custom: "Custom",
+    comingSoon: "Segera hadir",
+  },
+  en: {
+    pos: "POS",
+    website: "Website",
+    custom: "Custom",
+    comingSoon: "Coming soon",
+  },
+};
+
+// Website tab data (from reference)
+export const WEBSITE_TAB_DATA: Record<"id" | "en", WebsiteTabData> = {
+  id: {
+    plans: [
+      {
+        title: "Website Perusahaan",
+        type: "Sekali implementasi",
+        price: "3.000.000",
+        note: "Situs responsif yang rapi untuk bisnis Anda.",
+        features: [
+          "Desain responsif",
+          "Setup domain & hosting",
+          "Tombol kontak & WhatsApp",
+        ],
+        cta: "Tanya paket",
+      },
+      {
+        title: "E-commerce",
+        type: "Sekali implementasi",
+        price: "6.000.000",
+        note: "Jualan online, tersinkron dengan stok Anda.",
+        features: [
+          "Toko online dengan pembayaran",
+          "Integrasi marketplace",
+          "Terhubung ke inventori ARGR",
+        ],
+        cta: "Tanya paket",
+      },
+    ],
+  },
+  en: {
+    plans: [
+      {
+        title: "Company Website",
+        type: "One-time implementation",
+        price: "3.000.000",
+        note: "A clean, responsive site for your business.",
+        features: [
+          "Responsive design",
+          "Domain & hosting setup",
+          "Contact & WhatsApp button",
+        ],
+        cta: "Ask about this plan",
+      },
+      {
+        title: "E-commerce",
+        type: "One-time implementation",
+        price: "6.000.000",
+        note: "Sell online, synced with your stock.",
+        features: [
+          "Online store with payments",
+          "Marketplace integration",
+          "Linked to ARGR inventory",
+        ],
+        cta: "Ask about this plan",
+      },
+    ],
+  },
+};
+
+// Custom tab data (from reference)
+export const CUSTOM_TAB_DATA: Record<"id" | "en", CustomTabData> = {
+  id: {
+    foot: "Biaya disesuaikan dengan cakupan pengerjaan, tingkat integrasi data, dan kompleksitas sistem.",
+    plans: [
+      {
+        title: "Sistem Kustom",
+        type: "Per proyek",
+        price: "Harga kustom",
+        note: "Dibangun sesuai cara kerja perusahaan Anda.",
+        features: [
+          "Alur kerja dirancang untuk bisnis Anda",
+          "Integrasi data dengan alat yang sudah ada",
+          "Pendampingan implementasi khusus",
+        ],
+        cta: "Konsultasikan kebutuhan",
+      },
+    ],
+  },
+  en: {
+    foot: "Cost is adjusted to project scope, data integration level, and system complexity.",
+    plans: [
+      {
+        title: "Custom System",
+        type: "Per project",
+        price: "Custom quote",
+        note: "Built around how your company actually works.",
+        features: [
+          "Workflow designed for your business",
+          "Data integration with your existing tools",
+          "Dedicated implementation support",
+        ],
+        cta: "Discuss your needs",
+      },
+    ],
+  },
+};
+
+export type WebsiteTabData = {
+  plans: WebsitePlan[];
+};
+
+export type WebsitePlan = {
+  title: string;
+  type: string;
+  price: string;
+  note: string;
+  features: string[];
+  cta: string;
+};
+
+export type CustomTabData = {
+  foot: string;
+  plans: CustomPlan[];
+};
+
+export type CustomPlan = {
+  title: string;
+  type: string;
+  price: string;
+  note: string;
+  features: string[];
+  cta: string;
+};
+
 export const PRICING: Record<
   "id" | "en",
   {
