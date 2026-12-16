@@ -342,7 +342,6 @@ export const CALCULATOR_COPY: Record<
     yourLabel: string;
     suffix: string;
     saved: string;
-    setupNote: string;
     ctaText: string;
     waIntro: string;
     waOutro: string;
@@ -366,8 +365,6 @@ export const CALCULATOR_COPY: Record<
     yourLabel: "Harga Anda",
     suffix: "/ bulan",
     saved: "Lebih Hemat!",
-    setupNote:
-      "Paket Online: setup awal Rp3.000.000 (sekali bayar), lalu subscription bulanan di atas.",
     ctaText: "Tanya Paket Online",
     waIntro: "Halo ARGR, saya tertarik dengan paket Online untuk ",
     waOutro: " user. Estimasi langganannya ",
@@ -390,8 +387,6 @@ export const CALCULATOR_COPY: Record<
     yourLabel: "Your Price",
     suffix: "/ month",
     saved: "More Savings!",
-    setupNote:
-      "Online Package: initial setup Rp3.000.000 (one-time), then the monthly subscription above.",
     ctaText: "Ask About Online Package",
     waIntro: "Hello ARGR, I am interested in the Online Package for ",
     waOutro: " user(s). Estimated subscription is ",

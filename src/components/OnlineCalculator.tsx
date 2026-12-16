@@ -53,19 +53,20 @@ export default function OnlineCalculator({
   };
 
   return (
-    <section className="calc-section" id="online-calculator">
-      <div className="calc-card glow-card">
-        <div className="calc-left">
-          <span className="calc-eyebrow">{t.eyebrow}</span>
-          <h2 className="calc-title">
-            {t.titleBefore}{" "}
-            <span className="serif-italic">{t.titleEmphasis}</span>{" "}
-            {t.titleAfter}
-          </h2>
-          <p className="calc-subhead">{t.subhead}</p>
-          <label className="calc-label" htmlFor="calc-users">
-            {t.usersLabel}
-          </label>
+    <div className="calc-card glow-card flex flex-col h-full" id="online-calculator">
+      <div className="calc-top">
+        <span className="calc-eyebrow">{t.eyebrow}</span>
+        <h2 className="calc-title calc-title--online">Online</h2>
+        <p className="calc-subhead">{t.subhead}</p>
+      </div>
+
+      <div className="calc-mid">
+        <div className="calc-mid-left">
+          <div className="calc-field-head">
+            <label className="calc-label mb-0" htmlFor="calc-users">
+              {t.usersLabel}
+            </label>
+          </div>
           <div className="calc-stepper">
             <button
               type="button"
@@ -126,67 +127,90 @@ export default function OnlineCalculator({
               </svg>
             </button>
           </div>
+        </div>
+
+        <div className="calc-mid-right">
+          <div className="calc-field-head">
+            <span className="calc-label mb-0 inline-flex items-baseline gap-1.5">
+              <strong id="calc-count" className="font-bold tabular-nums text-inherit">
+                {count}
+              </strong>
+              <span>{t.resultLabel}</span>
+            </span>
+          </div>
+          <div className="calc-price-box">
+            <dl className="calc-breakdown">
+              <div className="calc-row" id="calc-normal-row" hidden={count <= 1}>
+                <dt>{t.normalLabel}</dt>
+                <dd>
+                  <span className="calc-price--normal" id="calc-normal">
+                    {rupiah(normal)}
+                  </span>
+                </dd>
+              </div>
+              <div className="calc-row calc-row--total">
+                <dt className="calc-row-label">{t.yourLabel}</dt>
+                <dd className="calc-price--you-wrap">
+                  <strong className="calc-price--you" id="calc-total">
+                    {rupiah(total)}
+                  </strong>
+                  <span className="calc-price-suffix" id="calc-suffix">
+                    {t.suffix}
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <span
+              className="calc-badge-saved"
+              id="calc-saved"
+              hidden={count <= 1}
+            >
+              {t.saved}
+            </span>
+          </div>
+        </div>
+
+        <div className="calc-mid-note">
           <p className="calc-hint" id="calc-hint">
             {t.hint}
           </p>
-          <p className="calc-note">{t.note}</p>
-        </div>
-
-        <div className="calc-right">
-          <div className="calc-result-header">
-            <strong className="calc-result-count" id="calc-count">
-              {count}
-            </strong>
-            <span className="calc-result-label">{t.resultLabel}</span>
-          </div>
-          <dl className="calc-breakdown">
-            <div className="calc-row" id="calc-normal-row" hidden={count <= 1}>
-              <dt>{t.normalLabel}</dt>
-              <dd>
-                <span className="calc-price--normal" id="calc-normal">
-                  {rupiah(normal)}
-                </span>
-              </dd>
-            </div>
-            <div className="calc-row">
-              <dt>{t.yourLabel}</dt>
-              <dd className="calc-price--you-wrap">
-                <strong className="calc-price--you" id="calc-total">
-                  {rupiah(total)}
-                </strong>
-                <span className="calc-price-suffix" id="calc-suffix">
-                  {t.suffix}
-                </span>
-              </dd>
-            </div>
-          </dl>
-          <span
-            className="calc-badge-saved"
-            id="calc-saved"
-            hidden={count <= 1}
-          >
-            {t.saved}
-          </span>
-          <p className="calc-setup-note">{t.setupNote}</p>
-          <a
-            id="calc-wa"
-            className="calc-cta"
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>{t.ctaText}</span>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2"></path>
-            </svg>
-          </a>
+          <p className="calc-note calc-note--footer">{t.note}</p>
         </div>
       </div>
-    </section>
+
+      <div className="calc-bottom mt-auto">
+        <ul className="space-y-4 mb-0 p-0 list-none">
+          <li className="flex items-start gap-3 text-neutral-400 text-sm m-0">
+            <span className="pricing-plus select-none" aria-hidden="true">+</span>
+            <span>Akses Multi-Device (PC, Tablet, Smartphone)</span>
+          </li>
+          <li className="flex items-start gap-3 text-neutral-400 text-sm m-0">
+            <span className="pricing-plus select-none" aria-hidden="true">+</span>
+            <span>Hosting Premium &amp; Domain Kustom</span>
+          </li>
+          <li className="flex items-start gap-3 text-neutral-400 text-sm m-0">
+            <span className="pricing-plus select-none" aria-hidden="true">+</span>
+            <span>Sistem Online Backup &amp; Enkripsi Data</span>
+          </li>
+        </ul>
+        <a
+          id="calc-wa"
+          className="calc-cta mt-auto"
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{t.ctaText}</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
   );
 }
