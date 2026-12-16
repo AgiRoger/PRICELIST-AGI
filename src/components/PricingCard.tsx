@@ -1,13 +1,13 @@
 import type { PricingCardData } from "@/data/pricing";
 
 const CTA_CLASS =
-  "w-full py-4 px-6 border border-solid border-neutral-700 hover:border-white hover:bg-white hover:text-black rounded-full text-center text-xs tracking-widest font-semibold uppercase text-white transition-all duration-300 block no-underline box-border cursor-pointer";
+  "calc-cta w-full box-border cursor-pointer no-underline";
 
 export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
   // Paket Online punya badge cloud + blok langganan bulanan; Offline hanya harga sekali bayar
   if (pkg.setupFeeFormatted) {
     return (
-      <div className="pricing-tabs__pos-card glow-card bg-[#121214] border border-solid border-neutral-800 rounded-2xl p-8 flex flex-col justify-between h-full relative overflow-hidden">
+      <div className="pricing-tabs__pos-card glow-card bg-[#121214] border border-solid border-neutral-800 rounded-2xl p-8 md:p-10 flex flex-col h-full relative overflow-hidden">
         <div className="absolute top-6 right-6 flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 bg-[#e6c875] rounded-full animate-pulse"></span>
           <span className="text-[#e6c875] text-[9px] uppercase tracking-[0.2em] font-semibold">
@@ -52,7 +52,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
               {pkg.subnote}
             </div>
           </div>
-          <ul className="pt-2 space-y-4 mb-8 flex-grow p-0 list-none">
+          <ul className="pt-2 space-y-4 mb-0 p-0 list-none">
             {pkg.features.map((feature) => (
               <li
                 key={feature}
@@ -66,7 +66,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
             ))}
           </ul>
         </div>
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-8">
           <a
             id="online-cta-link"
             href={pkg.ctaHref}
@@ -82,21 +82,21 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
   }
 
   return (
-    <div className="pricing-tabs__pos-card glow-card bg-[#0e0e10] border border-solid border-neutral-800/80 rounded-2xl p-8 flex flex-col justify-between h-full relative overflow-hidden">
+    <div className="pricing-tabs__pos-card glow-card bg-[#0e0e10] border border-solid border-neutral-800/80 rounded-2xl p-8 md:p-10 flex flex-col h-full relative overflow-hidden">
       <div>
-        <div className="mb-6">
-          <span className="text-neutral-500 text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block m-0">
+        <div className="mb-8">
+          <span className="text-neutral-500 text-[10px] uppercase tracking-[0.2em] font-semibold mb-3 block m-0">
             {pkg.deployment}
           </span>
-          <h2 className="text-white text-2xl font-medium tracking-tight mb-2 m-0">
+          <h2 className="text-white font-medium tracking-tight mb-3 m-0 text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[1.1]">
             {pkg.title}
           </h2>
-          <p className="text-neutral-400 text-sm leading-relaxed m-0">
+          <p className="text-neutral-400 text-sm leading-relaxed m-0 max-w-[34ch]">
             {pkg.description}
           </p>
         </div>
-        <div className="my-6">
-          <span className="text-neutral-500 text-[10px] uppercase tracking-[0.2em] font-semibold mb-1 block m-0">
+        <div className="mb-8">
+          <span className="text-neutral-500 text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block m-0">
             {pkg.priceLabel}
           </span>
           <div className="flex items-baseline gap-1">
@@ -107,11 +107,11 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
               {pkg.priceFormatted}
             </span>
           </div>
-          <span className="text-neutral-500 text-[11px] mt-2 block m-0">
+          <span className="text-neutral-500 text-[11px] mt-3 block m-0">
             {pkg.subnote}
           </span>
         </div>
-        <ul className="pt-6 space-y-4 mb-8 flex-grow p-0 list-none">
+        <ul className="space-y-4 mb-0 p-0 list-none">
           {pkg.features.map((feature) => (
             <li
               key={feature}
@@ -125,7 +125,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
           ))}
         </ul>
       </div>
-      <div className="mt-auto pt-4">
+      <div className="mt-auto pt-10">
         <a
           href={pkg.ctaHref}
           className={CTA_CLASS}

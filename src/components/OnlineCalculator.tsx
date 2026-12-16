@@ -53,16 +53,19 @@ export default function OnlineCalculator({
   };
 
   return (
-    <section className="calc-section" id="online-calculator">
-      <div className="calc-card glow-card">
-        <div className="calc-left">
-          <span className="calc-eyebrow">{t.eyebrow}</span>
-          <h2 className="calc-title">
-            {t.titleBefore}{" "}
-            <span className="serif-italic">{t.titleEmphasis}</span>{" "}
-            {t.titleAfter}
-          </h2>
-          <p className="calc-subhead">{t.subhead}</p>
+    <div className="calc-card glow-card" id="online-calculator">
+      <div className="calc-top">
+        <span className="calc-eyebrow">{t.eyebrow}</span>
+        <h2 className="calc-title">
+          {t.titleBefore}{" "}
+          <span className="serif-italic">{t.titleEmphasis}</span>{" "}
+          {t.titleAfter}
+        </h2>
+        <p className="calc-subhead">{t.subhead}</p>
+      </div>
+
+      <div className="calc-mid">
+        <div className="calc-mid-left">
           <label className="calc-label" htmlFor="calc-users">
             {t.usersLabel}
           </label>
@@ -129,10 +132,9 @@ export default function OnlineCalculator({
           <p className="calc-hint" id="calc-hint">
             {t.hint}
           </p>
-          <p className="calc-note">{t.note}</p>
         </div>
 
-        <div className="calc-right">
+        <div className="calc-mid-right">
           <div className="calc-result-header">
             <strong className="calc-result-count" id="calc-count">
               {count}
@@ -148,7 +150,7 @@ export default function OnlineCalculator({
                 </span>
               </dd>
             </div>
-            <div className="calc-row">
+            <div className="calc-row calc-row--total">
               <dt>{t.yourLabel}</dt>
               <dd className="calc-price--you-wrap">
                 <strong className="calc-price--you" id="calc-total">
@@ -167,26 +169,44 @@ export default function OnlineCalculator({
           >
             {t.saved}
           </span>
-          <p className="calc-setup-note">{t.setupNote}</p>
-          <a
-            id="calc-wa"
-            className="calc-cta"
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>{t.ctaText}</span>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2"></path>
-            </svg>
-          </a>
         </div>
       </div>
-    </section>
+
+      <div className="calc-bottom">
+        <p className="calc-setup-note">{t.setupNote}</p>
+        <ul className="space-y-4 mb-0 p-0 list-none">
+          <li className="flex items-start gap-3 text-neutral-400 text-sm m-0">
+            <span className="pricing-plus select-none" aria-hidden="true">+</span>
+            <span>Akses Multi-Device (PC, Tablet, Smartphone)</span>
+          </li>
+          <li className="flex items-start gap-3 text-neutral-400 text-sm m-0">
+            <span className="pricing-plus select-none" aria-hidden="true">+</span>
+            <span>Hosting Premium &amp; Domain Kustom</span>
+          </li>
+          <li className="flex items-start gap-3 text-neutral-400 text-sm m-0">
+            <span className="pricing-plus select-none" aria-hidden="true">+</span>
+            <span>Sistem Online Backup &amp; Enkripsi Data</span>
+          </li>
+        </ul>
+        <a
+          id="calc-wa"
+          className="calc-cta"
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{t.ctaText}</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" strokeWidth="2"></path>
+          </svg>
+        </a>
+        <p className="calc-note calc-note--footer">{t.note}</p>
+      </div>
+    </div>
   );
 }
