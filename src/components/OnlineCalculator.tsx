@@ -179,7 +179,6 @@ export default function OnlineCalculator({
       </div>
 
       <div className="calc-bottom mt-auto">
-        <p className="calc-setup-note">{t.setupNote}</p>
         <ul className="space-y-4 mb-0 p-0 list-none">
           <li className="flex items-start gap-3 text-neutral-400 text-sm m-0">
             <span className="pricing-plus select-none" aria-hidden="true">+</span>
