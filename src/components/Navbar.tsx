@@ -35,9 +35,9 @@ export default function Navbar({
   const prefix = locale ? `/${locale}` : "";
   const pricing =
     pricingHref ?? (locale ? `${prefix}/harga` : isEn ? "/harga-en" : "/harga");
-  const care = careHref ?? `${prefix}/argr-care`;
-  const faq = faqHref ?? `${prefix}/faq`;
-  const contact = contactHref ?? `${prefix}/contact`;
+  const care = careHref ?? (locale ? `${prefix}/argr-care` : isEn ? "/argr-care-en" : "/argr-care");
+  const faq = faqHref ?? (locale ? `${prefix}/faq` : isEn ? "/faq-en" : "/faq");
+  const contact = contactHref ?? (locale ? `${prefix}/contact` : isEn ? "/contact-en" : "/contact");
   const onPricingPage = pricing === "#pricing";
 
   const home = locale ? `/${locale}` : isEn ? "/index-en" : "/";
