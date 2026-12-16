@@ -85,7 +85,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
     <div className="pricing-tabs__pos-card glow-card bg-[#0e0e10] border border-solid border-neutral-800/80 rounded-2xl p-8 md:p-10 flex flex-col h-full relative overflow-hidden">
       <div>
         <div className="mb-8">
-          <span className="text-neutral-500 text-[10px] uppercase tracking-[0.2em] font-semibold mb-3 block m-0">
+          <span className="text-[#e6c875] text-[10px] uppercase tracking-[0.2em] font-semibold mb-3 block m-0">
             {pkg.deployment}
           </span>
           <h2 className="text-white font-medium tracking-tight mb-3 m-0 text-[clamp(1.75rem,3.5vw,2.5rem)] leading-[1.1]">
@@ -128,7 +128,7 @@ export default function PricingCard({ pkg }: { pkg: PricingCardData }) {
       <div className="mt-auto pt-10">
         <a
           href={pkg.ctaHref}
-          className={CTA_CLASS}
+          className={`${CTA_CLASS} mt-auto`}
           target="_blank"
           rel="noopener noreferrer"
         >
